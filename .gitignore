@@ -1,0 +1,13 @@
+target/
+.idea/
+.vscode/
+*.iml
+*.log
+.DS_Store
+
+# OS / tooling
+Thumbs.db
+
+# H2 (only if you later switch to file-based H2)
+*.mv.db
+*.trace.db
