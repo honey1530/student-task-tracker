@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Edit Task – Task Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="navbar-brand" th:href="@{/tasks}">Task Tracker</a>
+    <div class="navbar-right">
+        <form th:action="@{/logout}" method="post" style="margin:0;">
+            <button type="submit" class="btn btn-secondary">Logout</button>
+        </form>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="edit-card">
+        <h2>Edit Task</h2>
+
+        <form th:action="@{/tasks/edit/{id}(id=${task.id})}" method="post" th:object="${task}">
+            <div class="form-group">
+                <label for="title">Task Title *</label>
+                <input type="text" id="title" th:field="*{title}" required maxlength="150"/>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="priority">Priority</label>
+                    <select id="priority" th:field="*{priority}">
+                        <option th:each="p : ${priorities}" th:value="${p}" th:text="${p}"></option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="dueDate">Due Date</label>
+                    <input type="date" id="dueDate" th:field="*{dueDate}"/>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" th:field="*{description}" maxlength="500"></textarea>
+            </div>
+
+            <div class="edit-actions">
+                <a th:href="@{/tasks}" class="btn btn-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

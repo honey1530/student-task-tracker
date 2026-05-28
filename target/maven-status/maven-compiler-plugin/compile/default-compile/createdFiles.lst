@@ -1,0 +1,11 @@
+com\tasktracker\config\SecurityConfig.class
+com\tasktracker\repository\UserRepository.class
+com\tasktracker\model\User.class
+com\tasktracker\model\Task$Priority.class
+com\tasktracker\service\TaskService.class
+com\tasktracker\service\UserService.class
+com\tasktracker\controller\TaskController.class
+com\tasktracker\model\Task.class
+com\tasktracker\controller\AuthController.class
+com\tasktracker\repository\TaskRepository.class
+com\tasktracker\StudentTaskTrackerApplication.class
